@@ -1,0 +1,24 @@
+<html>
+<head>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', monospace; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+        .card { border: 1px solid #0f0; padding: 40px; box-shadow: 0 0 20px #0f0; background: rgba(0,0,0,0.9); width: 320px; }
+        #agent-name { color: #fff; font-size: 24px; display: block; margin: 10px 0; text-shadow: 0 0 5px #0f0; }
+        .btn { background: #0f0; color: #000; text-decoration: none; display: block; padding: 10px; margin: 10px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>ACCESS GRANTED</h2>
+        WELCOME, AGENT: <span id="agent-name">...</span>
+        <hr style="border: 0.5px solid #0f0;">
+        <a href="https://tiktok.com" class="btn">TIKTOK</a>
+        <a href="https://instagram.com" class="btn">INSTAGRAM</a>
+        <button onclick="window.history.back()" style="background:none; border:1px solid #0f0; color:#0f0; padding:5px; cursor:pointer;">BACK</button>
+    </div>
+    <script>
+        const name = new URLSearchParams(window.location.search).get('guestName');
+        document.getElementById('agent-name').innerText = name ? name.toUpperCase() : "GHOST";
+    </script>
+</body>
+</html>

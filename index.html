@@ -1,0 +1,41 @@
+<html>
+<head>
+    <style>
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+        body { margin: 0; color: #0f0; text-align: center; font-family: 'Courier New', monospace; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; background: #000; }
+        .card { background: rgba(0, 0, 0, 0.9); border-radius: 10px; padding: 30px; box-shadow: 0 0 20px #0f0; border: 1px solid #0f0; width: 350px; z-index: 1; }
+        input { background: #000; color: #0f0; border: 1px solid #0f0; padding: 10px; width: 80%; margin-bottom: 20px; outline: none; }
+        button { background: #0f0; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; width: 100%; }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <div class="card">
+        <h1>SYSTEM ACCESS</h1>
+        <form action="social.html" method="GET">
+            <input type="text" name="guestName" placeholder="Enter Agent Name..." required>
+            <br>
+            <button type="submit">EXECUTE</button>
+        </form>
+    </div>
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const letters = "01010101ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const fontSize = 16; const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0F0"; ctx.font = fontSize + "px monospace";
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 35);
+    </script>
+</body>
+</html>
